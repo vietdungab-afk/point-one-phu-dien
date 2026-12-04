@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" as="image" href="img/point-one-phu-dien-phoi-canh-dem.jpg">
 </head>
@@ -24,6 +25,7 @@
     <nav class="hidden gap-6 text-sm text-white/80 md:flex">
       <a href="#tong-quan" class="hover:text-gold-300">Tổng quan</a>
       <a href="#vi-tri" class="hover:text-gold-300">Vị trí</a>
+      <a href="#ban-do" class="hover:text-gold-300">Bản đồ metro</a>
       <a href="#mat-bang" class="hover:text-gold-300">Mặt bằng</a>
       <a href="#tien-ich" class="hover:text-gold-300">Tiện ích</a>
       <a href="#thanh-toan" class="hover:text-gold-300">Thanh toán</a>
@@ -85,7 +87,7 @@
       <p class="text-sm uppercase tracking-[0.25em] text-gold-400">Vị trí kết nối</p>
       <h2 class="mt-2 font-serif text-3xl sm:text-4xl">Sát Goldmark City, đón hai tuyến metro</h2>
       <div class="gold-line my-6 w-24"></div>
-      <p class="text-white/80">Khu đất nằm gần ga S8.14 tuyến metro số 8 và ga ngầm S10.07 phố Trần Vỹ tuyến metro số 10 (đã khởi công, dự kiến xong năm 2030 theo tài liệu dự án).</p>
+      <p class="text-white/80">Khu đất nằm gần hướng tuyến metro số 8 và số 10 (cùng khởi công ngày 22/6/2026, dự kiến xong năm 2030) và cách tuyến metro số 3 Nhổn – Cầu Giấy đang chạy chưa tới 1 km. Xem bản đồ chi tiết ngay bên dưới.</p>
       <div class="mt-8 space-y-5">
         <div class="flex gap-4"><span class="font-serif text-3xl text-gold-400">3'</span><p class="text-white/85">Ga metro số 8, số 10 · Hồ An Bình · Trường Newton Grammar · Trường Hàn Quốc Hà Nội · Học viện Tư pháp · Metro số 3</p></div>
         <div class="flex gap-4"><span class="font-serif text-3xl text-gold-400">5'</span><p class="text-white/85">Vincom Plaza Bắc Từ Liêm · MM Mega Market Thăng Long · Bệnh viện 198 · ĐH Quốc gia · ĐH Thương mại</p></div>
@@ -95,6 +97,41 @@
       <a href="https://www.google.com/maps/search/?api=1&amp;query=Point+One+Ph%C3%BA+Di%E1%BB%85n" target="_blank" rel="noopener" class="mt-6 inline-block text-gold-300 underline underline-offset-4">Xem vị trí trên Google Maps →</a>
     </div>
   </div>
+</section>
+
+<!-- Bản đồ metro -->
+<section id="ban-do" class="mx-auto max-w-6xl px-4 py-20">
+  <p class="text-sm uppercase tracking-[0.25em] text-gold-600">Bản đồ giao thông</p>
+  <h2 class="mt-2 font-serif text-3xl text-navy-900 sm:text-4xl">Point One giữa metro số 8, số 10 và metro số 3</h2>
+  <div class="gold-line my-6 w-24"></div>
+  <div class="grid gap-8 lg:grid-cols-3">
+    <div class="lg:col-span-2">
+      <div id="po-map" class="h-[460px] w-full overflow-hidden rounded-2xl shadow-sm ring-1 ring-slate-200 sm:h-[560px]" role="region" aria-label="Bản đồ vị trí Point One Phú Diễn và các tuyến metro"></div>
+      <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <span class="flex items-center gap-2"><span class="inline-block h-1.5 w-7 rounded" style="background:#B111AC"></span>Metro số 8 (đang thi công)</span>
+        <span class="flex items-center gap-2"><span class="inline-block h-1.5 w-7 rounded" style="background:#E0A800"></span>Metro số 10 (đang thi công)</span>
+        <span class="flex items-center gap-2"><span class="inline-block h-1.5 w-7 rounded" style="background:#0A7BD8"></span>Metro số 3 (đang chạy)</span>
+        <span class="flex items-center gap-2"><span class="inline-block h-1 w-7 rounded bg-slate-500"></span>Trục đường chính</span>
+      </div>
+    </div>
+    <div class="space-y-4 text-sm">
+      <h3 class="font-serif text-xl text-navy-900">Ga gần nhất (đường chim bay)</h3>
+      <ul class="divide-y divide-slate-200 rounded-2xl ring-1 ring-slate-200">
+        <li class="flex justify-between gap-3 px-4 py-3"><span><b class="text-navy-900">Ga Phú Diễn</b> · metro số 10</span><span class="whitespace-nowrap text-gold-600">~420 m</span></li>
+        <li class="flex justify-between gap-3 px-4 py-3"><span><b class="text-navy-900">Ga Mai Dịch</b> · metro số 8</span><span class="whitespace-nowrap text-gold-600">~520 m</span></li>
+        <li class="flex justify-between gap-3 px-4 py-3"><span><b class="text-navy-900">Ga Lê Đức Thọ</b> · metro số 3</span><span class="whitespace-nowrap text-gold-600">~960 m</span></li>
+        <li class="flex justify-between gap-3 px-4 py-3"><span><b class="text-navy-900">Ga Cầu Diễn</b> · metro số 3</span><span class="whitespace-nowrap text-gold-600">~1,1 km</span></li>
+      </ul>
+      <h3 class="pt-2 font-serif text-xl text-navy-900">Ba tuyến metro</h3>
+      <p><b class="text-navy-900">Số 3 Nhổn – Cầu Giấy:</b> chạy thương mại từ 8/8/2024, 8 ga trên cao dọc Hồ Tùng Mậu – Cầu Diễn – Xuân Thủy.</p>
+      <p><b class="text-navy-900">Số 8:</b> Hòa Lạc – Sơn Đồng – Mai Dịch – Vành đai 3 – Lĩnh Nam – Dương Xá, tổng vốn khoảng 317.393 tỷ đồng.</p>
+      <p><b class="text-navy-900">Số 10:</b> Cổ Loa – Võ Chí Công – Vành đai 2,5 – Times City, tổng vốn khoảng 206.786 tỷ đồng.</p>
+      <p>Tuyến 8 và 10 cùng khởi công ngày 22/6/2026, mục tiêu hoàn thành năm 2030.</p>
+      <h3 class="pt-2 font-serif text-xl text-navy-900">Đường chạy qua</h3>
+      <p>Hoàng Quốc Việt kéo dài (đang thi công), phố Trần Vỹ, Hồ Tùng Mậu, Phạm Văn Đồng và Vành đai 3 trên cao, Lê Đức Thọ, Nguyễn Cơ Thạch, Cầu Diễn, Xuân Thủy.</p>
+    </div>
+  </div>
+  <p class="mt-6 text-xs text-slate-500">Nguồn: hướng tuyến, vị trí ga và đường lấy từ OpenStreetMap (cập nhật 12/2026). Tuyến 8, 10 là hướng tuyến dự kiến do cộng đồng OSM vẽ, chưa phải bản vẽ chính thức; tên ga có thể thay đổi. Số vốn, ngày khởi công theo báo Đại Đoàn Kết và VOV (6/2026); tuyến số 3 theo báo Tiền Phong (8/2024). Khoảng cách đo đường chim bay từ vị trí dự án trên bản đồ, đi thực tế sẽ dài hơn.</p>
 </section>
 
 <!-- Mặt bằng -->
@@ -231,5 +268,58 @@
 {"@type":"Question","name":"Giá Point One Phú Diễn bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Giá từng căn phụ thuộc tầng, hướng view và phương án thanh toán. Gọi Mrs. Toán 0985 381 248 hoặc Mr. Dũng 0399 855 966 để nhận bảng giá."}},
 {"@type":"Question","name":"Khi nào bàn giao?","acceptedAnswer":{"@type":"Answer","text":"Theo tiến độ thanh toán của chủ đầu tư, bàn giao nhà dự kiến tháng 12/2028."}}]}
 </script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+  var P=[21.0465625,105.7715625];
+  var map=L.map('po-map',{scrollWheelZoom:false}).setView([21.0445,105.7725],15);
+  L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',{maxZoom:19,subdomains:'abc',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · nền HOT / OSM France'}).addTo(map);
+  var N={m3:'M3',m8:'M8',m10:'M10'},C={m3:'#0A7BD8',m8:'#B111AC',m10:'#E0A800'},T={m3:'Metro số 3 (đang chạy)',m8:'Metro số 8 (dự kiến)',m10:'Metro số 10 (dự kiến)'};
+  L.circle(P,{radius:500,color:'#a9843f',weight:1,dashArray:'4 4',fill:false}).addTo(map);
+  L.circle(P,{radius:1000,color:'#a9843f',weight:1,dashArray:'4 4',fill:false}).addTo(map);
+  fetch('map-data.json').then(function(r){return r.json()}).then(function(g){
+    var roads={},lines=L.layerGroup().addTo(map),st=L.layerGroup().addTo(map);
+    g.features.forEach(function(f){
+      var k=f.properties.k,c=f.geometry.coordinates;
+      if(f.geometry.type==='LineString'){
+        var ll=c.map(function(x){return[x[1],x[0]]});
+        if(k==='road'){
+          L.polyline(ll,{color:'#64748b',weight:4,opacity:.55}).addTo(lines);
+          var n=f.properties.name;(roads[n]=roads[n]||[]).push.apply(roads[n],ll);
+        }else{
+          L.polyline(ll,{color:'#fff',weight:9,opacity:.9}).addTo(lines);
+          L.polyline(ll,{color:C[k],weight:5,dashArray:k==='m3'?null:'10 7'}).addTo(lines);
+        }
+      }else{
+        var p=[c[1],c[0]],d=f.properties.d;
+        L.circleMarker(p,{radius:7,color:'#fff',weight:2,fillColor:C[k],fillOpacity:1}).addTo(st)
+         .bindTooltip(f.properties.name+' · '+N[k],{direction:'top',offset:[0,-6],permanent:d<1300,className:'po-tip'})
+         .bindPopup('<b>Ga '+f.properties.name+'</b><br>'+T[k]+'<br>Cách dự án ~'+(d<1000?d+' m':(d/1000).toFixed(1).replace('.',',')+' km')+' (đường chim bay)');
+      }
+    });
+    var used=[map.latLngToLayerPoint(P)];
+    st.eachLayer(function(l){used.push(map.latLngToLayerPoint(l.getLatLng()))});
+    Object.keys(roads).forEach(function(n){
+      var best=null;
+      roads[n].forEach(function(q){
+        var d=map.distance(P,q);if(d>1500)return;
+        var pt=map.latLngToLayerPoint(q),free=used.every(function(u){return u.distanceTo(pt)>70});
+        if(free&&(!best||d<best.d))best={d:d,q:q,pt:pt};
+      });
+      if(best){used.push(best.pt);L.tooltip({permanent:true,direction:'center',className:'po-road'}).setLatLng(best.q).setContent(n.replace(/^(Đường|Phố) /,'')).addTo(map);}
+    });
+    st.eachLayer(function(l){l.bringToFront()});
+  });
+  var icon=L.divIcon({className:'',html:'<div class="po-pin">POINT ONE</div>',iconSize:[96,30],iconAnchor:[48,30]});
+  L.marker(P,{icon:icon,zIndexOffset:1000}).addTo(map).bindPopup('<b>Point One Phú Diễn</b><br>Tòa CT-01, phường Phú Diễn<br><a href="tel:0985381248">0985 381 248</a>');
+})();
+</script>
+<style>
+.po-pin{background:#0a1f3d;color:#ecd9a8;font:600 12px/1 "Be Vietnam Pro",sans-serif;letter-spacing:.08em;padding:8px 10px;border-radius:8px;border:2px solid #c9a45c;box-shadow:0 4px 12px rgba(0,0,0,.35);text-align:center;position:relative}
+.po-pin:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#c9a45c;border-bottom:0}
+.po-tip{font:600 11px "Be Vietnam Pro",sans-serif;padding:2px 6px}
+.po-road{background:rgba(255,255,255,.85);border:0;box-shadow:none;color:#334155;font:500 10px "Be Vietnam Pro",sans-serif;padding:1px 4px}
+.po-road:before{display:none}
+</style>
 </body>
 </html>
